@@ -11,5 +11,15 @@ resource "azurerm_gallery_application" "gallery_applications" {
   privacy_statement_uri = each.value.privacy_statement_uri
   release_note_uri      = each.value.release_note_uri
   tags                  = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
